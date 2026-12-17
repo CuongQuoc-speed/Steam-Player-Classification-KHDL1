@@ -1,0 +1,8 @@
+﻿Cột,Kiểu dữ liệu,Số giá trị thiếu,Tỷ lệ thiếu (%),Số giá trị duy nhất
+gamename,str,0,0.0,1258
+year,int64,0,0.0,10
+month,str,0,0.0,12
+avg,float64,0,0.0,53314
+gain,float64,1258,1.5,37129
+peak,int64,0,0.0,12612
+avg_peak_perc,str,0,0.0,71354

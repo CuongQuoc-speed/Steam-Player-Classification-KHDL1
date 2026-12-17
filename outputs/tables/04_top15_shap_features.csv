@@ -1,0 +1,16 @@
+﻿Feature,Mean_Abs_SHAP
+is_major_sale_next,0.2204
+momentum_6m,0.2029
+roll_pct_std_6m,0.0887
+avg_peak_perc_num,0.0785
+avg_peak_diff,0.078
+months_since_launch,0.0739
+game_hist_stable_rate,0.0688
+ratio_to_hist_peak,0.0648
+next_month_num,0.0621
+is_post_sale_next,0.0619
+roll_std_3m,0.0543
+pct_change_t_clip,0.0524
+peak_to_avg_ratio,0.0502
+game_hist_down_rate,0.0444
+game_hist_abs_pct,0.0437

@@ -1,0 +1,7 @@
+﻿Mô hình,Val 2019 Acc (%),Val 2019 Macro-F1 (%),Test 2020-21 Acc (%),Test 2020-21 Macro-F1 (%),Test 2020-21 Weighted-F1 (%)
+XGBoost,59.31,57.97,52.97,51.55,51.99
+HistGradientBoosting,58.93,57.47,52.88,51.44,51.87
+LightGBM,59.21,57.84,52.75,51.33,51.77
+Random Forest,59.65,58.6,51.82,50.22,50.71
+Logistic Regression,56.26,54.71,51.25,49.26,49.89
+Majority Baseline,32.87,16.49,37.26,18.1,20.23
