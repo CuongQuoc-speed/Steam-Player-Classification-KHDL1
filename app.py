@@ -7,7 +7,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 # ==========================================
-# CẤU HÌNH TRANG & CSS TÙY BIẾN (GIAO DIỆN CHUYÊN NGHIỆP)
+# CẤU HÌNH TRANG & CSS THÍCH ỨNG CẢ DARK / LIGHT MODE
 # ==========================================
 st.set_page_config(
     page_title="Steam Player Analytics & 3-Class Classification",
@@ -20,61 +20,75 @@ st.markdown("""
 <style>
     .hero-banner {
         background: linear-gradient(135deg, #0F2027 0%, #1E3A5F 55%, #2C5364 100%);
-        padding: 1.6rem 2rem;
+        padding: 1.5rem 2rem;
         border-radius: 14px;
         color: #FFFFFF;
         margin-bottom: 1.2rem;
-        box-shadow: 0 6px 20px rgba(15, 32, 39, 0.18);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
     }
     .hero-banner h1 {
         color: #FFFFFF;
-        font-size: 1.75rem;
+        font-size: 1.7rem;
         margin: 0 0 0.35rem 0;
         font-weight: 700;
     }
     .hero-banner p {
         color: #CBD5E1;
-        font-size: 0.96rem;
+        font-size: 0.95rem;
         margin: 0;
     }
     .kpi-card {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-left: 5px solid #1E3A5F;
+        background: rgba(148, 163, 184, 0.10);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        border-left: 5px solid #3B82F6;
         border-radius: 10px;
-        padding: 0.9rem 1.1rem;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+        padding: 0.95rem 1.15rem;
+        height: 100%;
     }
     .kpi-label {
-        font-size: 0.82rem;
-        color: #64748B;
-        font-weight: 600;
+        font-size: 0.78rem;
+        color: inherit;
+        opacity: 0.75;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.03em;
+        letter-spacing: 0.04em;
     }
     .kpi-value {
-        font-size: 1.55rem;
-        color: #0F172A;
+        font-size: 1.6rem;
+        color: inherit;
         font-weight: 700;
         margin-top: 0.2rem;
+        line-height: 1.25;
     }
     .kpi-sub {
         font-size: 0.8rem;
-        color: #475569;
-        margin-top: 0.15rem;
+        color: inherit;
+        opacity: 0.72;
+        margin-top: 0.25rem;
     }
     .layer-box {
-        background: #F8FAFC;
-        border: 1px solid #CBD5E1;
+        background: rgba(148, 163, 184, 0.10);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        border-top: 4px solid #3B82F6;
         border-radius: 10px;
-        padding: 1rem 1.1rem;
+        padding: 1rem 1.15rem;
         height: 100%;
+        color: inherit;
+        line-height: 1.6;
+        font-size: 0.92rem;
     }
     .layer-title {
         font-weight: 700;
-        color: #1E3A5F;
-        font-size: 0.98rem;
-        margin-bottom: 0.35rem;
+        color: inherit;
+        font-size: 1rem;
+        margin-bottom: 0.45rem;
+    }
+    .layer-box code {
+        background: rgba(59, 130, 246, 0.20);
+        color: inherit;
+        padding: 0.1rem 0.35rem;
+        border-radius: 4px;
+        font-size: 0.86em;
     }
     div[data-testid="stTabs"] button {
         font-weight: 600;
@@ -94,7 +108,7 @@ MODEL_READY_PATH = OUT_DIR / "steam_model_ready.csv"
 MODEL_PATH = MOD_DIR / "steam_best_classifier.pkl"
 
 
-def render_kpi(label: str, value: str, sub: str = "", border_color: str = "#1E3A5F"):
+def render_kpi(label: str, value: str, sub: str = "", border_color: str = "#3B82F6"):
     st.markdown(
         f"""
         <div class="kpi-card" style="border-left-color:{border_color};">
@@ -188,7 +202,7 @@ def build_inference_features(df: pd.DataFrame, feature_list: list) -> pd.DataFra
 
 
 if not CLEAN_PATH.exists() or not MODEL_PATH.exists():
-    st.error("Chưa tìm thấy dữ liệu sạch hoặc file mô hình trong `outputs/`. Hãy chạy `python src/main.py` trước.")
+    st.error("Chưa tìm thấy dữ liệu sạch hoặc file mô hình trong outputs/. Hãy chạy python src/main.py trước.")
     st.stop()
 
 df = load_clean_data()
@@ -206,9 +220,10 @@ st.sidebar.markdown("## 🎮 Steam Analytics KHDL 1")
 st.sidebar.caption("Chuyên đề Tốt nghiệp Khoa học Dữ liệu 1")
 st.sidebar.divider()
 st.sidebar.markdown(
-    f"**Mô hình tối ưu:** `{BEST_MODEL_NAME}`  \n"
-    f"**Số đặc trưng:** `{len(FEATURES)}` biến chuỗi thời gian  \n"
-    f"**Chia tập:** Train `2012–2019` | Test `2020–2021`"
+    f"- **Mô hình tối ưu:** `{BEST_MODEL_NAME}`\n"
+    f"- **Đặc trưng:** `{len(FEATURES)}` biến chuỗi thời gian\n"
+    f"- **Tập Train:** `2012–2019` (62.902 mẫu)\n"
+    f"- **Tập Test:** `2020–2021` (15.449 mẫu)"
 )
 st.sidebar.divider()
 st.sidebar.markdown("**Quy ước nhãn 3 lớp ($t \\rightarrow t+1$):**")
@@ -258,33 +273,33 @@ tab1, tab2, tab3, tab4 = st.tabs([
 with tab1:
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        render_kpi("Tổng bản ghi gốc", f"{len(df):,}", "07/2012 – 02/2021 (104 tháng)", "#1E3A5F")
+        render_kpi("Tổng bản ghi gốc", f"{len(df):,}", "07/2012 – 02/2021 (104 tháng)", "#3B82F6")
     with c2:
-        render_kpi("Số tựa game duy nhất", f"{df['gamename'].nunique():,}", "0 dòng trùng lặp, 0 lỗi logic", "#2E8B57")
+        render_kpi("Số tựa game duy nhất", f"{df['gamename'].nunique():,}", "0 dòng trùng lặp, 0 lỗi logic", "#10B981")
     with c3:
-        render_kpi("Mẫu mô hình hợp lệ", "78,351", "Đã lọc 99 vị trí đứt gãy chuỗi", "#E69F00")
+        render_kpi("Mẫu mô hình hợp lệ", "78,351", "Đã lọc 99 vị trí đứt gãy chuỗi", "#F59E0B")
     with c4:
-        render_kpi("Mô hình dẫn đầu", BEST_MODEL_NAME, "Macro-F1: 51.55% (Test) | 57.97% (2019)", "#D95F69")
+        render_kpi("Mô hình dẫn đầu", BEST_MODEL_NAME, "Macro-F1: 51.55% (Test) | 57.97% (2019)", "#EF4444")
 
     st.markdown("### Kiến trúc 3 tầng xử lý dữ liệu chuỗi thời gian")
     l1, l2, l3 = st.columns(3)
     with l1:
         st.markdown("""
-        <div class="layer-box">
+        <div class="layer-box" style="border-top-color:#3B82F6;">
             <div class="layer-title">Tầng 1 — Làm sạch kỹ thuật (83.631 dòng)</div>
-            Loại ký tự điều khiển <code>\\x99</code> (63 game), chuẩn hóa <code>datetime</code>, chuyển <code>avg_peak_perc</code> sang số thực và xử lý 156 dòng <code>"NaN%"</code> khi <code>peak = 0</code>.
+            Loại ký tự điều khiển <code>\\x99</code> (63 game), chuẩn hóa <code>datetime</code>, chuyển <code>avg_peak_perc</code> sang số thực và xử lý 156 dòng <code>NaN%</code> khi <code>peak = 0</code>.
         </div>
         """, unsafe_allow_html=True)
     with l2:
         st.markdown("""
-        <div class="layer-box">
+        <div class="layer-box" style="border-top-color:#F59E0B;">
             <div class="layer-title">Tầng 2 — Lọc đứt gãy & 27 đặc trưng (78.351 mẫu)</div>
             Kiểm soát chặt <code>month_diff == 1</code>, biến đổi <code>log1p(avg)</code> giảm Skew từ 25,35 về 0,17, tạo đặc trưng Lag, Rolling, Expanding & Mùa vụ chống rò rỉ dữ liệu.
         </div>
         """, unsafe_allow_html=True)
     with l3:
         st.markdown("""
-        <div class="layer-box">
+        <div class="layer-box" style="border-top-color:#10B981;">
             <div class="layer-title">Tầng 3 — Chia tập thời gian & Chuẩn hóa</div>
             Chia Time-based Split: Train 2012–2019 (62.902 mẫu — 80,3%) và Test 2020–2021 (15.449 mẫu — 19,7%); gắn <code>StandardScaler</code> trong <code>Pipeline</code> cho mô hình tuyến tính.
         </div>
@@ -292,28 +307,28 @@ with tab1:
 
     st.markdown("### Tóm tắt 6 vấn đề chất lượng dữ liệu đã kiểm soát")
     qa_df = pd.DataFrame([
-        ["Khuyết giá trị ở `gain`", "1.258 dòng NaN (100% ở tháng đầu tiên của mỗi game)", "Giữ nguyên cho EDA; tự lọc khi tính độ trễ 3 tháng"],
-        ["Sai kiểu & `'NaN%'` ở `avg_peak_perc`", "Chuỗi dính `%`, 156 dòng `'NaN%'` tại `peak = 0`", "Bỏ `%`, ép kiểu `float`, điền `0.0` cho dòng `peak = 0`"],
-        ["Lỗi mã hóa tên game", "63 tựa game dính ký tự điều khiển (`\\x99`, VD: HITMAN 2)", "Chuẩn hóa chuỗi bằng biểu thức chính quy (Regex)"],
-        ["Đứt gãy chuỗi thời gian", "74 tựa game bị khuyết tháng giữa chừng (99 vị trí)", "Lọc chặt điều kiện tháng liên tiếp `month_diff == 1`"],
-        ["Phân phối siêu lệch & Ngoại lai", "`avg` Skew = 25,35; 13,4% ngoại lai theo quy tắc IQR", "Giữ game top, dùng `log1p(avg)` đưa Skew về 0,17"],
-        ["Đa cộng tuyến rất cao", "Tương quan Pearson giữa `avg` và `peak` đạt r = 0,988", "Dùng `log1p(avg)` kết hợp tỷ số `avg_peak_perc`, `peak/avg`"]
+        ["Khuyết giá trị ở cột gain", "1.258 dòng NaN (100% ở tháng đầu tiên của mỗi game)", "Giữ nguyên cho EDA; tự lọc khi tính độ trễ 3 tháng"],
+        ["Sai kiểu & 'NaN%' ở avg_peak_perc", "Chuỗi dính ký tự %, 156 dòng 'NaN%' tại peak = 0", "Bỏ ký tự %, ép kiểu float, điền 0.0 cho dòng peak = 0"],
+        ["Lỗi mã hóa tên game", "63 tựa game dính ký tự điều khiển (\\x99, VD: HITMAN 2)", "Chuẩn hóa chuỗi bằng biểu thức chính quy (Regex)"],
+        ["Đứt gãy chuỗi thời gian", "74 tựa game bị khuyết tháng giữa chừng (99 vị trí)", "Lọc chặt điều kiện tháng liên tiếp (month_diff == 1)"],
+        ["Phân phối siêu lệch & Ngoại lai", "Biến avg có Skew = 25,35; 13,4% ngoại lai theo IQR", "Giữ game top, biến đổi log1p(avg) đưa Skew về 0,17"],
+        ["Đa cộng tuyến rất cao", "Tương quan Pearson giữa avg và peak đạt r = 0,988", "Dùng log1p(avg) kết hợp tỷ số avg_peak_perc và peak/avg"]
     ], columns=["Vấn đề phát hiện", "Thực trạng đo được", "Giải pháp tiền xử lý"])
     st.dataframe(qa_df, use_container_width=True, hide_index=True)
 
     col_a, col_b = st.columns(2)
     with col_a:
-        st.markdown("**Hồ sơ dữ liệu gốc (`01_data_profile.csv`)**")
+        st.markdown("**Hồ sơ dữ liệu gốc (01_data_profile.csv)**")
         if "profile" in tables:
             st.dataframe(tables["profile"], use_container_width=True, hide_index=True)
     with col_b:
-        st.markdown("**Thống kê mô tả các biến số (`02_descriptive_stats.csv`)**")
+        st.markdown("**Thống kê mô tả các biến số (02_descriptive_stats.csv)**")
         if "desc" in tables:
             st.dataframe(tables["desc"], use_container_width=True, hide_index=True)
 
     fig02 = FIG_DIR / "fig02_log_transform.png"
     if fig02.exists():
-        st.markdown("### Hiệu quả biến đổi `log1p(avg)` giảm độ lệch phân phối")
+        st.markdown("### Hiệu quả biến đổi log1p(avg) giảm độ lệch phân phối")
         st.image(str(fig02), use_container_width=True)
 
 # ------------------------------------------
@@ -332,7 +347,7 @@ with tab2:
             monthly_sum, x="date", y="avg_M",
             title="Tổng lượng người chơi đồng thời trung bình theo tháng (Triệu)",
             labels={"date": "Thời gian", "avg_M": "Người chơi (Triệu)"},
-            color_discrete_sequence=["#1E3A5F"]
+            color_discrete_sequence=["#3B82F6"]
         )
         fig_trend.update_layout(height=395, margin=dict(l=10, r=10, t=45, b=10), hovermode="x unified")
         st.plotly_chart(fig_trend, use_container_width=True)
@@ -350,12 +365,12 @@ with tab2:
             title="Tính mùa vụ: Tỷ lệ game có tăng trưởng (gain > 0) theo tháng",
             labels={"month_num": "Tháng", "pct_grow": "Tỷ lệ tăng trưởng (%)"},
             color_discrete_map={
-                "Tháng Sale / Nghỉ lễ (Tăng mạnh)": "#2E8B57",
-                "Tháng hậu Sale (Suy giảm)": "#D95F69",
+                "Tháng Sale / Nghỉ lễ (Tăng mạnh)": "#10B981",
+                "Tháng hậu Sale (Suy giảm)": "#EF4444",
                 "Trung tính": "#64748B"
             }
         )
-        fig_season.add_hline(y=50, line_dash="dash", line_color="#475569")
+        fig_season.add_hline(y=50, line_dash="dash", line_color="#94A3B8")
         fig_season.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
         fig_season.update_xaxes(dtick=1)
         fig_season.update_yaxes(range=[0, 82])
@@ -370,19 +385,23 @@ with tab2:
     gdf = df[df["gamename"] == selected_game].sort_values("date")
     m1, m2, m3, m4 = st.columns(4)
     with m1:
-        render_kpi("Số tháng hoạt động", f"{len(gdf)}", "Lịch sử ghi nhận trên Steam", "#1E3A5F")
+        render_kpi("Số tháng hoạt động", f"{len(gdf)}", "Lịch sử ghi nhận trên Steam", "#3B82F6")
     with m2:
-        render_kpi("Đỉnh lịch sử (Peak)", f"{gdf['peak'].max():,}", "Người chơi đồng thời cao nhất", "#E69F00")
+        render_kpi("Đỉnh lịch sử (Peak)", f"{gdf['peak'].max():,}", "Người chơi đồng thời cao nhất", "#F59E0B")
     with m3:
-        render_kpi("Trung bình (Mean Avg)", f"{gdf['avg'].mean():,.1f}", "Người chơi đồng thời TB", "#2E8B57")
+        render_kpi("Trung bình (Mean Avg)", f"{gdf['avg'].mean():,.1f}", "Người chơi đồng thời TB", "#10B981")
     with m4:
-        render_kpi("Độ ổn định (Avg/Peak)", f"{gdf['avg_peak_perc_num'].mean():.1f}%", "Tỷ lệ duy trì trong ngày", "#64748B")
+        render_kpi("Độ ổn định (Avg/Peak)", f"{gdf['avg_peak_perc_num'].mean():.1f}%", "Tỷ lệ duy trì trong ngày", "#94A3B8")
 
     fig_game = go.Figure()
-    fig_game.add_trace(go.Scatter(x=gdf["date"], y=gdf["avg"], mode="lines", name="Trung bình (avg)",
-                                  line=dict(color="#1E3A5F", width=2.4), fill="tozeroy", fillcolor="rgba(30,58,95,0.08)"))
-    fig_game.add_trace(go.Scatter(x=gdf["date"], y=gdf["peak"], mode="lines", name="Đỉnh điểm (peak)",
-                                  line=dict(color="#E69F00", width=1.7, dash="dot")))
+    fig_game.add_trace(go.Scatter(
+        x=gdf["date"], y=gdf["avg"], mode="lines", name="Trung bình (avg)",
+        line=dict(color="#3B82F6", width=2.4), fill="tozeroy", fillcolor="rgba(59,130,246,0.12)"
+    ))
+    fig_game.add_trace(go.Scatter(
+        x=gdf["date"], y=gdf["peak"], mode="lines", name="Đỉnh điểm (peak)",
+        line=dict(color="#F59E0B", width=1.7, dash="dot")
+    ))
     fig_game.update_layout(
         title=f"Diễn biến lượng người chơi theo tháng: {selected_game}",
         xaxis_title="Thời gian", yaxis_title="Số người chơi đồng thời",
@@ -416,8 +435,8 @@ with tab3:
 
     st.markdown("### 2. Phân tích hiện tượng trượt phân phối (Data Drift) giai đoạn COVID-19")
     st.info(
-        "**Phát hiện trọng tâm:** Trước dịch (`01/2020`), **XGBoost** đạt Accuracy **60,2%**. Đúng 2 tháng giãn cách xã hội "
-        "(`02/2020 → dự báo 03/2020` và `03/2020 → dự báo 04/2020`), hiệu năng giảm sâu xuống **23,9% – 25,5%** do cú sốc ngoại sinh "
+        "**Phát hiện trọng tâm:** Trước dịch (01/2020), **XGBoost** đạt Accuracy **60,2%**. Đúng 2 tháng giãn cách xã hội "
+        "(02/2020 → dự báo 03/2020 và 03/2020 → dự báo 04/2020), hiệu năng giảm sâu xuống **23,9% – 25,5%** do cú sốc ngoại sinh "
         "phá vỡ quy luật mùa vụ truyền thống, sau đó hồi phục mạnh về **53,6% – 69,5%** ở nửa cuối năm 2020."
     )
     fig06 = FIG_DIR / "fig06_monthly_data_drift.png"
@@ -498,9 +517,9 @@ with tab4:
             prob_df, x="Trạng thái", y="Xác suất (%)", text="Xác suất (%)",
             color="Trạng thái",
             color_discrete_map={
-                CLASS_MAP[0]: "#D95F69",
+                CLASS_MAP[0]: "#EF4444",
                 CLASS_MAP[1]: "#64748B",
-                CLASS_MAP[2]: "#2E8B57"
+                CLASS_MAP[2]: "#10B981"
             },
             title="Phân bố xác suất dự báo 3 trạng thái biến động"
         )
@@ -514,7 +533,7 @@ with tab4:
         recent_hist, x="date", y="avg", markers=True,
         title=f"Lịch sử 12 tháng gần nhất của {demo_game} (Cơ sở tính đặc trưng trễ & động lượng)",
         labels={"date": "Tháng", "avg": "Người chơi trung bình (avg)"},
-        color_discrete_sequence=["#1E3A5F"]
+        color_discrete_sequence=["#3B82F6"]
     )
     fig_rec.update_layout(height=300, margin=dict(l=10, r=10, t=40, b=10), hovermode="x unified")
     st.plotly_chart(fig_rec, use_container_width=True)
